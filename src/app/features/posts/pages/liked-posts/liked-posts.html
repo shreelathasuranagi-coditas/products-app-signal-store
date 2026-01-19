@@ -1,0 +1,39 @@
+
+<div class="liked-posts-page">
+    <header class="page-header">
+      <div class="header-title">
+        <mat-icon class="heart-icon">favorite</mat-icon>
+        <h1>Liked Posts</h1>
+      </div>
+      <p class="subtitle">{{ store.likedPostsCount() }} posts liked</p>
+    </header>
+
+    @if (store.likedPosts().length > 0) {
+      <div class="posts-grid">
+        @for (post of store.likedPosts(); track post.id) {
+          <app-post-card
+            [post]="post"
+            [isLiked]="true"
+            (like)="handleLike($event)"
+            (edit)="handleEdit($event)"
+            (delete)="handleDelete($event)">
+          </app-post-card>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <div class="empty-icon">
+          <mat-icon>favorite_border</mat-icon>
+        </div>
+        <h2>You haven't liked any posts yet</h2>
+        <p>Start exploring and save your favorite posts</p>
+        <button 
+          mat-raised-button 
+          color="primary" 
+          routerLink="/posts"
+          class="browse-btn">
+          Browse Posts
+        </button>
+      </div>
+    }
+  </div>

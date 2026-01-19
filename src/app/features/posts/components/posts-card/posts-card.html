@@ -1,0 +1,56 @@
+
+<mat-card class="post-card">
+    <mat-card-header>
+      <mat-card-title>{{ post().title }}</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p class="post-body">{{ post().body }}</p>
+
+      @if (post().tags && post().tags.length > 0) {
+        <div class="tags-container">
+          @for (tag of post().tags; track tag) {
+            <mat-chip class="tag-chip">{{ tag }}</mat-chip>
+          }
+        </div>
+      }
+
+      <div class="post-stats">
+        <div class="stat">
+          <mat-icon>thumb_up</mat-icon>
+          <span>{{ post().reactions.likes }}</span>
+        </div>
+        <div class="stat">
+          <mat-icon>visibility</mat-icon>
+          <span>{{ post().views }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button 
+        mat-button 
+        [class.liked]="isLiked()"
+        (click)="onLikeClick()"
+        class="action-btn like-btn">
+        <mat-icon>{{ isLiked() ? 'favorite' : 'favorite_border' }}</mat-icon>
+        <span>{{ isLiked() ? 'Unlike' : 'Like' }}</span>
+      </button>
+
+      <button 
+        mat-button 
+        (click)="onEditClick()"
+        class="action-btn edit-btn">
+        <mat-icon>edit</mat-icon>
+        <span>Edit</span>
+      </button>
+
+      <button 
+        mat-button 
+        (click)="onDeleteClick()"
+        class="action-btn delete-btn">
+        <mat-icon>delete</mat-icon>
+        <span>Delete</span>
+      </button>
+    </mat-card-actions>
+  </mat-card>

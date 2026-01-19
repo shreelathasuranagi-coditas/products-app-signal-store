@@ -1,0 +1,113 @@
+
+.liked-posts-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeInUp 0.4s ease;
+  }
+
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .heart-icon {
+    color: var(--accent-color);
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0;
+    padding-left: 40px;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 80px 24px;
+    background: var(--card-background);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    margin-top: 40px;
+  }
+
+  .empty-icon {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fce7f3;
+    border-radius: 50%;
+    
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      color: var(--accent-color);
+    }
+  }
+
+  .empty-state h2 {
+    font-size: 20px;
+    color: var(--text-primary);
+    margin: 0 0 8px 0;
+    font-weight: 600;
+  }
+
+  .empty-state p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0 0 24px 0;
+  }
+
+  .browse-btn {
+    border-radius: var(--radius-sm);
+    padding: 0 24px;
+    height: 40px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+      font-size: 20px;
+    }
+
+    .heart-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+
+    .subtitle {
+      padding-left: 36px;
+    }
+  }

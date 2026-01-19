@@ -1,0 +1,92 @@
+/* ---------- Dialog Container ---------- */
+.modal-content {
+    animation: scaleIn 0.2s ease;
+    padding: 24px 28px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* ---------- Title ---------- */
+  h2[mat-dialog-title] {
+    color: var(--text-primary);
+    margin: 0 0 12px 0;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+  }
+  
+  /* ---------- Content ---------- */
+  mat-dialog-content {
+    padding: 0 !important;
+    margin: 0 0 16px 0;
+    max-height: none !important;
+    overflow: hidden !important;
+    text-align: center;
+  }
+  
+  mat-dialog-content p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  /* ---------- Actions ---------- */
+  mat-dialog-actions {
+    padding: 16px 0 0 0 !important;
+    margin: 0 !important;
+    gap: 12px;
+    border-top: 1px solid var(--border-color);
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: unset !important;
+  }
+  
+  /* ---------- Buttons ---------- */
+  .cancel-btn,
+  .delete-btn {
+    min-width: 110px;
+    height: 38px;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  
+  /* Cancel */
+  .cancel-btn {
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+    background: #f9fafb;
+  
+    &:hover {
+      background: #f1f5f9;
+      border-color: var(--text-secondary);
+    }
+  }
+  
+  /* Delete */
+  .delete-btn {
+    background: #dc2626;
+    color: white;
+  
+    &:hover {
+      background: #b91c1c;
+      transform: scale(1.04);
+    }
+  }
+  
+  /* ---------- Mobile ---------- */
+  @media (max-width: 480px) {
+    mat-dialog-actions {
+      flex-direction: column-reverse;
+      gap: 10px;
+    }
+  
+    .cancel-btn,
+    .delete-btn {
+      width: 100%;
+    }
+  }
+  

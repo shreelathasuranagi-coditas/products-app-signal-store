@@ -1,0 +1,18 @@
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background: var(--background);
+  }
+
+  .dashboard-main {
+    flex: 1;
+    padding: 32px;
+    overflow-y: auto;
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-main {
+      padding: 20px;
+    }
+  }

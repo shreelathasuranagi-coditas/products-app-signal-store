@@ -1,0 +1,57 @@
+
+<aside [class.collapsed]="isCollapsed()">
+    <div class="sidebar-header">
+      <button 
+        mat-icon-button 
+        (click)="toggleSidebar()"
+        [matTooltip]="isCollapsed() ? 'Expand' : 'Collapse'"
+        matTooltipPosition="right">
+        <mat-icon>{{ isCollapsed() ? 'menu' : 'close' }}</mat-icon>
+      </button>
+      @if (!isCollapsed()) {
+        <h2 class="sidebar-title">Posts Dashboard</h2>
+      }
+    </div>
+
+    <nav class="sidebar-nav">
+      <mat-nav-list>
+        <a 
+          mat-list-item 
+          routerLink="/posts" 
+          routerLinkActive="active" 
+          [routerLinkActiveOptions]="{exact: true}"
+          [matTooltip]="isCollapsed() ? 'All Posts' : ''"
+          matTooltipPosition="right">
+          <mat-icon matListItemIcon>home</mat-icon>
+          @if (!isCollapsed()) {
+            <span matListItemTitle>All Posts</span>
+          }
+        </a>
+
+        <a 
+          mat-list-item 
+          routerLink="/posts/liked" 
+          routerLinkActive="active"
+          [matTooltip]="isCollapsed() ? 'Liked Posts' : ''"
+          matTooltipPosition="right"
+          class="liked-nav">
+          <mat-icon matListItemIcon class="heart-icon">favorite</mat-icon>
+          @if (!isCollapsed()) {
+            <span matListItemTitle>Liked Posts</span>
+          }
+        </a>
+
+        <a 
+          mat-list-item 
+          routerLink="/posts/create" 
+          routerLinkActive="active"
+          [matTooltip]="isCollapsed() ? 'Create Post' : ''"
+          matTooltipPosition="right">
+          <mat-icon matListItemIcon>add_circle</mat-icon>
+          @if (!isCollapsed()) {
+            <span matListItemTitle>Create Post</span>
+          }
+        </a>
+      </mat-nav-list>
+    </nav>
+  </aside>

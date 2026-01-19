@@ -1,0 +1,62 @@
+
+<div class="create-post-page">
+    <header class="page-header">
+      <h1>Create New Post</h1>
+      <p class="subtitle">Share your thoughts with the community</p>
+    </header>
+
+    <mat-card class="create-post-card">
+      <mat-card-content>
+        <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Post Title</mat-label>
+            <input 
+              matInput 
+              formControlName="title" 
+              placeholder="Enter a catchy title">
+            @if (postForm.get('title')?.hasError('required') && postForm.get('title')?.touched) {
+              <mat-error>Title is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Post Content</mat-label>
+            <textarea 
+              matInput 
+              formControlName="body" 
+              placeholder="Write your content here..."
+              rows="8">
+            </textarea>
+            @if (postForm.get('body')?.hasError('required') && postForm.get('body')?.touched) {
+              <mat-error>Content is required</mat-error>
+            }
+            @if (postForm.get('body')?.hasError('minlength')) {
+              <mat-error>Content must be at least 10 characters</mat-error>
+            }
+          </mat-form-field>
+
+          <div class="form-actions">
+            <button 
+              mat-stroked-button 
+              type="button" 
+              (click)="onCancel()"
+              class="cancel-btn">
+              Cancel
+            </button>
+            <button 
+              mat-raised-button 
+              color="primary" 
+              type="submit"
+              [disabled]="postForm.invalid || isSubmitting"
+              class="submit-btn">
+              @if (isSubmitting) {
+                <span>Creating...</span>
+              } @else {
+                <span>Create Post</span>
+              }
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>

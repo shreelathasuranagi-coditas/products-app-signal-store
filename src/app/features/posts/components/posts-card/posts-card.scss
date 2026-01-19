@@ -1,0 +1,150 @@
+
+.post-card {
+    margin-bottom: 20px;
+    border-radius: var(--radius-lg);
+    transition: all 0.3s ease;
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md) !important;
+  }
+
+  mat-card-header {
+    padding: 20px 20px 12px;
+  }
+
+  mat-card-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  mat-card-content {
+    padding: 0 20px 16px;
+  }
+
+  .post-body {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tag-chip {
+    background: #f1f5f9 !important;
+    color: var(--text-secondary) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    height: 24px !important;
+    border-radius: 12px !important;
+    padding: 0 10px !important;
+    border: 1px solid var(--border-color);
+  }
+
+  .post-stats {
+    display: flex;
+    gap: 20px;
+    padding: 12px 0;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 13px;
+    
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      color: inherit;
+    }
+  }
+
+  mat-card-actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 20px 16px;
+    border-top: 1px solid #f3f4f6;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    padding: 0 16px;
+    height: 36px;
+    transition: all 0.2s ease;
+    
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .like-btn {
+    color: var(--text-secondary);
+    
+    &:hover:not(.liked) {
+      background: #fce7f3;
+      color: var(--accent-color);
+    }
+    
+    &.liked {
+      background: var(--accent-color);
+      color: white;
+      
+      &:hover {
+        background: #db2777;
+      }
+    }
+  }
+
+  .edit-btn {
+    color: var(--text-secondary);
+    
+    &:hover {
+      background: #eff6ff;
+      color: var(--primary-color);
+    }
+  }
+
+  .delete-btn {
+    color: var(--text-secondary);
+    
+    &:hover {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+  }
+
+  @media (max-width: 768px) {
+    mat-card-actions {
+      flex-wrap: wrap;
+    }
+    
+    .action-btn {
+      flex: 1 1 auto;
+    }
+  }
